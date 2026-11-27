@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.petcare;
 
 import jakarta.persistence.*;
@@ -20,11 +16,23 @@ public class User {
     @Column(name = "password", nullable = false)
     private String password;
 
+    @Column(name = "role", nullable = false)
+    private String role = "USER"; // Default otomatis menjadi USER
+
     public User() {}
 
+    // Konstruktor lama (otomatis mengisi role = "USER", cocok untuk Sign Up)
     public User(String username, String password) {
         this.username = username;
         this.password = password;
+        this.role = "USER";
+    }
+
+    // Konstruktor lengkap jika ingin menentukan role secara manual
+    public User(String username, String password, String role) {
+        this.username = username;
+        this.password = password;
+        this.role = role;
     }
 
     public Long getId() { return id; }
@@ -35,4 +43,7 @@ public class User {
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }

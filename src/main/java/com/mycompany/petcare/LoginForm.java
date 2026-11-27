@@ -144,14 +144,24 @@ public class LoginForm extends javax.swing.JPanel {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
+                    // Ambil role dari tabel login ("ADMIN" atau "USER")
+                    String role = rs.getString("role");
+                    if (role == null || role.isEmpty()) {
+                        role = "USER";
+                    }
+
                     javax.swing.JOptionPane.showMessageDialog(
-                            this, "Login Berhasil"
+                            this, "Login Berhasil sebagai " + role
                     );
 
-                    // Pindah ke Form Transaksi Admin
-                    javax.swing.JFrame frame = new javax.swing.JFrame("Admin PetCare - Transaksi");
+                    // Sesuaikan judul jendela berdasarkan role
+                    String judulFrame = role.equalsIgnoreCase("ADMIN")
+                            ? "Admin PetCare - Manajemen & Laporan"
+                            : "Customer PetCare - Booking Layanan";
+
+                    javax.swing.JFrame frame = new javax.swing.JFrame(judulFrame);
                     frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-                    frame.setContentPane(new TransaksiForm());
+                    frame.setContentPane(new TransaksiForm(username, role)); // Kirim username dan role
                     frame.pack();
                     frame.setLocationRelativeTo(null);
                     frame.setVisible(true);
@@ -160,7 +170,7 @@ public class LoginForm extends javax.swing.JPanel {
                     javax.swing.SwingUtilities.getWindowAncestor(this).dispose();
                 } else {
                     javax.swing.JOptionPane.showMessageDialog(
-                            this, "Ussername atau password salah!"
+                            this, "Username atau password salah!"
                     );
                 }
             }
